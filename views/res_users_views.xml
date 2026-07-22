@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- User Form Extension -->
+        <record id="view_users_form_telegram" model="ir.ui.view">
+            <field name="name">res.users.form.telegram</field>
+            <field name="model">res.users</field>
+            <field name="inherit_id" ref="base.view_users_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//notebook" position="inside">
+                    <page name="telegram" string="Telegram">
+                        <group>
+                            <group>
+                                <field name="telegram_chat_id" password="True"/>
+                            </group>
+                            <group>
+                                <button name="action_send_telegram_test_notification" 
+                                        string="Send Test Notification" 
+                                        type="object" 
+                                        class="btn-primary"/>
+                            </group>
+                        </group>
+                        <div class="alert alert-info">
+                            <p>
+                                <strong>Instructions:</strong><br/>
+                                1. Start a conversation with your Telegram bot<br/>
+                                2. Send /start to the bot<br/>
+                                3. Use a Telegram API tool to get your Chat ID<br/>
+                                4. Enter the Chat ID above to link your account
+                            </p>
+                        </div>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Partner Form Extension -->
+        <record id="view_partner_form_telegram" model="ir.ui.view">
+            <field name="name">res.partner.form.telegram</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='email']" position="after">
+                    <field name="telegram_chat_id"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

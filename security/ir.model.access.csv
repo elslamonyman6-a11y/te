@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_telegram_bot_user,telegram.bot.user,model_telegram_bot,group_telegram_user,1,0,0,0
+access_telegram_bot_manager,telegram.bot.manager,model_telegram_bot,group_telegram_manager,1,1,1,1
+access_ai_provider_user,ai.provider.user,model_ai_provider,group_telegram_user,1,0,0,0
+access_ai_provider_manager,ai.provider.manager,model_ai_provider,group_telegram_manager,1,1,1,1

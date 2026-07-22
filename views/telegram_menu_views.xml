@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Telegram AI Menu -->
+        <menuitem id="menu_telegram_ai_root" 
+                  name="Telegram AI" 
+                  sequence="10"
+                  web_icon="telegram_ai_connector,static/description/icon.png"/>
+
+        <!-- Dashboard Menu -->
+        <menuitem id="menu_telegram_dashboard" 
+                  name="Dashboard" 
+                  parent="menu_telegram_ai_root" 
+                  sequence="1"
+                  action="action_telegram_dashboard"/>
+
+        <!-- Telegram Bot Events -->
+        <menuitem id="menu_telegram_bot_events" 
+                  name="Bot Events" 
+                  parent="menu_telegram_ai_root" 
+                  sequence="2"
+                  action="action_telegram_bot_events"/>
+
+        <!-- AI Generation Logs -->
+        <menuitem id="menu_ai_generation_logs" 
+                  name="AI Generation Logs" 
+                  parent="menu_telegram_ai_root" 
+                  sequence="3"
+                  action="action_ai_generation_logs"/>
+
+        <!-- Dashboard Client Action -->
+        <record id="action_telegram_dashboard" model="ir.actions.client">
+            <field name="name">Telegram AI Dashboard</field>
+            <field name="tag">telegram_ai_connector.dashboard</field>
+            <field name="context">{}</field>
+        </record>
+
+        <!-- Telegram Bot Events Action -->
+        <record id="action_telegram_bot_events" model="ir.actions.act_window">
+            <field name="name">Bot Events</field>
+            <field name="res_model">telegram.bot</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    No webhook events yet.
+                </p>
+                <p>
+                    Events will appear here when users interact with the Telegram bot.
+                </p>
+            </field>
+        </record>
+
+        <!-- AI Generation Logs Action -->
+        <record id="action_ai_generation_logs" model="ir.actions.act_window">
+            <field name="name">AI Generation Logs</field>
+            <field name="res_model">ai.provider</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    No AI generations yet.
+                </p>
+                <p>
+                    AI generation logs will appear here when the bot processes messages with AI.
+                </p>
+            </field>
+        </record>
+
+        <!-- Telegram Bot Tree View -->
+        <record id="view_telegram_bot_tree" model="ir.ui.view">
+            <field name="name">telegram.bot.tree</field>
+            <field name="model">telegram.bot</field>
+            <field name="arch" type="xml">
+                <tree string="Bot Events" default_order="create_date desc">
+                    <field name="name"/>
+                    <field name="chat_id"/>
+                    <field name="user_id"/>
+                    <field name="event_type"/>
+                    <field name="state"/>
+                    <field name="processing_time"/>
+                    <field name="create_date"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Telegram Bot Form View -->
+        <record id="view_telegram_bot_form" model="ir.ui.view">
+            <field name="name">telegram.bot.form</field>
+            <field name="model">telegram.bot</field>
+            <field name="arch" type="xml">
+                <form string="Bot Event">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="chat_id"/>
+                                <field name="user_id"/>
+                                <field name="event_type"/>
+                                <field name="state"/>
+                            </group>
+                            <group>
+                                <field name="processing_time"/>
+                                <field name="create_date"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="message_text" widget="text"/>
+                            <field name="callback_data"/>
+                            <field name="response_text" widget="text"/>
+                            <field name="error_message" widget="text"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- AI Provider Tree View -->
+        <record id="view_ai_provider_tree" model="ir.ui.view">
+            <field name="name">ai.provider.tree</field>
+            <field name="model">ai.provider</field>
+            <field name="arch" type="xml">
+                <tree string="AI Generation Logs" default_order="create_date desc">
+                    <field name="name"/>
+                    <field name="user_id"/>
+                    <field name="model_name"/>
+                    <field name="state"/>
+                    <field name="latency"/>
+                    <field name="tokens_used"/>
+                    <field name="create_date"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- AI Provider Form View -->
+        <record id="view_ai_provider_form" model="ir.ui.view">
+            <field name="name">ai.provider.form</field>
+            <field name="model">ai.provider</field>
+            <field name="arch" type="xml">
+                <form string="AI Generation Log">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="user_id"/>
+                                <field name="model_name"/>
+                                <field name="state"/>
+                            </group>
+                            <group>
+                                <field name="latency"/>
+                                <field name="tokens_used"/>
+                                <field name="create_date"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="system_prompt" widget="text"/>
+                            <field name="prompt" widget="text"/>
+                            <field name="response" widget="text"/>
+                            <field name="error_message" widget="text"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>
